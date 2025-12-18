@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Database, Code2, Cloud, Shield } from "lucide-react";
+import { Database, Code2, Cloud, Shield, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 
 const architectureLayers = [
   {
@@ -26,6 +27,23 @@ const architectureLayers = [
 ];
 
 export function Architecture() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + architectureLayers.length) % architectureLayers.length);
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % architectureLayers.length);
+  };
+
+  // Show 2 items at a time on desktop, 1 on mobile
+  const visibleCount = 2;
+  const visibleItems = [];
+  for (let i = 0; i < visibleCount; i++) {
+    visibleItems.push(architectureLayers[(currentIndex + i) % architectureLayers.length]);
+  }
+
   return (
     <section className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-background" />
@@ -40,31 +58,78 @@ export function Architecture() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {architectureLayers.map((layer, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.15 }}
-            >
-              <Card className="glass-card border-0 group hover:bg-white/5 transition-colors h-full">
-                <CardHeader>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <layer.icon className="h-6 w-6 text-secondary" />
+        <div className="relative">
+          {/* Carousel */}
+          <div className="grid md:grid-cols-2 gap-8 mb-8">
+            {visibleItems.map((layer, idx) => (
+              <motion.div
+                key={`${currentIndex}-${idx}`}
+                initial={{ opacity: 0, x: idx === 0 ? -20 : 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: idx === 0 ? -20 : 20 }}
+                transition={{ delay: idx * 0.15 }}
+              >
+                <Card className="glass-card border-0 group hover:bg-white/5 transition-colors h-full">
+                  <CardHeader>
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <layer.icon className="h-6 w-6 text-secondary" />
+                      </div>
+                      <div className="text-xs font-bold text-primary opacity-50">
+                        LAYER {(currentIndex + idx) % architectureLayers.length + 1}
+                      </div>
                     </div>
-                    <div className="text-xs font-bold text-primary opacity-50">LAYER {idx + 1}</div>
-                  </div>
-                  <CardTitle className="font-display">{layer.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground leading-relaxed">{layer.description}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+                    <CardTitle className="font-display">{layer.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground leading-relaxed">{layer.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Navigation */}
+          <div className="flex items-center justify-center gap-4">
+            <button
+              onClick={handlePrev}
+              className="h-10 w-10 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary hover:bg-secondary/20 transition-all hover:scale-110"
+              aria-label="Previous layers"
+              data-testid="button-prev-architecture"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            {/* Indicators */}
+            <div className="flex gap-2">
+              {architectureLayers.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === currentIndex ? "bg-secondary w-8" : "bg-secondary/30 w-2 hover:bg-secondary/50"
+                  }`}
+                  data-testid={`carousel-architecture-indicator-${idx}`}
+                  aria-label={`Go to layer ${idx + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={handleNext}
+              className="h-10 w-10 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary hover:bg-secondary/20 transition-all hover:scale-110"
+              aria-label="Next layers"
+              data-testid="button-next-architecture"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Counter */}
+          <div className="text-center mt-8 text-sm text-muted-foreground">
+            <span className="font-medium text-secondary">{currentIndex + 1}</span>
+            <span> / {architectureLayers.length}</span>
+          </div>
         </div>
       </div>
     </section>
