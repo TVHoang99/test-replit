@@ -31,9 +31,9 @@ export function Navbar() {
           <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             Features
           </a>
-          <a href="#solutions" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-            Solutions
-          </a>
+          <Link href="/technology" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            Technology
+          </Link>
           <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             Pricing
           </a>
@@ -56,7 +56,7 @@ export function Navbar() {
             <SheetContent side="right" className="bg-background/95 backdrop-blur-xl border-l border-white/10">
               <div className="flex flex-col gap-6 mt-10">
                 <a href="#features" className="text-lg font-medium">Features</a>
-                <a href="#solutions" className="text-lg font-medium">Solutions</a>
+                <Link href="/technology" className="text-lg font-medium">Technology</Link>
                 <a href="#pricing" className="text-lg font-medium">Pricing</a>
                 <div className="flex flex-col gap-3 mt-4">
                   <Button variant="outline" className="w-full">Sign In</Button>
