@@ -34,9 +34,9 @@ export function Navbar() {
           <Link href="/technology" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             Technology
           </Link>
-          <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-            Pricing
-          </a>
+          <Link href="/contact" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            Contact
+          </Link>
           <Button variant="outline" className="border-primary/20 hover:bg-primary/10 hover:text-primary">
             Sign In
           </Button>
@@ -57,6 +57,7 @@ export function Navbar() {
               <div className="flex flex-col gap-6 mt-10">
                 <a href="#features" className="text-lg font-medium">Features</a>
                 <Link href="/technology" className="text-lg font-medium">Technology</Link>
+                <Link href="/contact" className="text-lg font-medium">Contact</Link>
                 <a href="#pricing" className="text-lg font-medium">Pricing</a>
                 <div className="flex flex-col gap-3 mt-4">
                   <Button variant="outline" className="w-full">Sign In</Button>
