@@ -2,8 +2,27 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import heroImage from "@assets/generated_images/abstract_dark_tech_background_with_glowing_geometric_glass_shapes..png";
+import { useState, useEffect } from "react";
+
+const carouselPhrases = [
+  "Workflow Automation",
+  "Process Optimization",
+  "Intelligent Scaling",
+  "Smart Integration",
+  "Real-time Processing",
+  "Automated Excellence"
+];
 
 export function Hero() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % carouselPhrases.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Background Elements */}
@@ -25,7 +44,18 @@ export function Hero() {
           
           <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-6">
             Future of <br />
-            <span className="text-gradient-primary">Workflow Automation</span>
+            <span className="h-24 md:h-32 overflow-hidden inline-block relative">
+              <motion.span
+                key={currentIndex}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -40 }}
+                transition={{ duration: 0.5 }}
+                className="text-gradient-primary block"
+              >
+                {carouselPhrases[currentIndex]}
+              </motion.span>
+            </span>
           </h1>
           
           <p className="text-lg text-muted-foreground mb-8 max-w-lg leading-relaxed">
@@ -51,6 +81,20 @@ export function Hero() {
               ))}
             </div>
             <p>Trusted by 10,000+ developers</p>
+          </div>
+
+          {/* Carousel Indicators */}
+          <div className="mt-8 flex gap-2">
+            {carouselPhrases.map((_, idx) => (
+              <motion.button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === currentIndex ? "bg-primary w-6" : "bg-primary/30 w-1.5 hover:bg-primary/50"
+                }`}
+                data-testid={`carousel-indicator-${idx}`}
+              />
+            ))}
           </div>
         </motion.div>
 
